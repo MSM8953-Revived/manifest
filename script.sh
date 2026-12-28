@@ -44,13 +44,14 @@ fi
 
 # Keep source patches untouched and materialize only the patches for the
 # selected device. Deen shares the NFC changes but not the Sanders-specific
-# build and recovery patches.
+# build and recovery patches. Both need the kernel header one for the
+# MiThorium HALs.
 active_patches="$manifest_dir/enabled-patches"
 rm -rf -- "$active_patches"
 mkdir -p "$active_patches"
 while IFS= read -r -d '' patch_file; do
     relative_path=${patch_file#"$script_dir"/}
-    if [[ "$device" == "deen" && "$relative_path" != packages/apps/Settings/*nfc* && "$relative_path" != packages/modules/Nfc/*nfc* ]]; then
+    if [[ "$device" == "deen" && "$relative_path" != packages/apps/Settings/*nfc* && "$relative_path" != packages/modules/Nfc/*nfc* && "$relative_path" != build/make/*old-style-kernel-header* ]]; then
         continue
     fi
     mkdir -p "$active_patches/$(dirname -- "$relative_path")"
