@@ -14,24 +14,21 @@ This repository contains common local manifests and device selections for buildi
    git clone https://github.com/MSM8953-Revived/manifest.git -b 17.0 .repo/local_manifests
    ```
 
-3. Select your device from the ROM source root. The script writes `.repo/local_manifests/device.xml`, enables the matching patches, and applies them to their projects. Run it after `repo sync`:
+3. Select your device from the ROM source root. The script writes `.repo/local_manifests/device.xml`, runs `repo sync` and applies the matching patches:
    ```bash
    .repo/local_manifests/script.sh sanders
    # or
    .repo/local_manifests/script.sh deen
    ```
-   To target another local manifests directory, pass it as the second argument.
+   Use `--no-sync` after the device name to only apply the patches. To target another local manifests directory, pass it as the last argument.
 
-4. Sync the repositories:
-   ```bash
-   repo sync -c -j24 --force-sync --no-clone-bundle --no-tags
-   ```
+4. Later, a plain `repo sync` reapplies the patches through a `post-sync` hook. `repo` asks you to approve the hook the first time; answer yes. Without a terminal, run `repo sync --verify` once. This needs a `repo` version with `post-sync` support.
 
-5. Run the selector from step 3 again after sync to apply selected patches. Sanders gets the build and recovery patches plus NFC; Deen gets only NFC. The NFC patches:
+5. Sanders gets the build and recovery patches plus NFC; Deen gets only NFC. The NFC patches are
    `packages/modules/Nfc/0001-nfcnci-make-tag-presence-delay-configurable.patch`
    and
    `packages/apps/Settings/0002-settings-add-nfc-tag-presence-delay-control.patch`.
-   It defaults to 1000 ms and exposes the delay under NFC and payments settings.
+   The delay defaults to 1000 ms and is exposed under NFC and payments settings.
 
 6. Set up the build environment and start building!
    ```bash
