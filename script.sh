@@ -2,16 +2,17 @@
 set -euo pipefail
 
 usage() {
-    echo "Uso: $0 {sanders|deen} [--no-sync] [caminho/.repo/local_manifests]" >&2
+    echo "Uso: $0 [sanders|deen] [--no-sync] [caminho/.repo/local_manifests]" >&2
+    echo "Sem o aparelho, usa o escolhido da última vez." >&2
 }
 
-device=${1:-}
-case "$device" in
-    sanders|deen) ;;
-    *) usage; exit 2 ;;
+args=("$@")
+device=""
+case "${1:-}" in
+    sanders|deen) device=$1; shift ;;
+    -h|--help) usage; exit 0 ;;
 esac
 
-shift
 sync=1
 if [[ "${1:-}" == "--no-sync" ]]; then
     sync=0
@@ -23,7 +24,29 @@ manifest_dir=${1:-$script_dir}
 
 if [[ ! -d "$manifest_dir" ]]; then
     echo "Diretório de manifests não existe: $manifest_dir" >&2
+    usage
     exit 1
+fi
+
+# Update this repository first and restart with the new script. Failing to
+# update (offline, local commits) is not fatal.
+if [[ -z "${MANIFEST_OLD_HEAD:-}" && -e "$script_dir/.git" ]]; then
+    old_head=$(git -C "$script_dir" rev-parse HEAD)
+    if ! git -C "$script_dir" pull --ff-only --quiet; then
+        echo "Aviso: não foi possível atualizar o manifest, seguindo com o atual." >&2
+    elif [[ $(git -C "$script_dir" rev-parse HEAD) != "$old_head" ]]; then
+        echo "Manifest atualizado."
+        MANIFEST_OLD_HEAD=$old_head exec bash "$script_dir/script.sh" "${args[@]}"
+    fi
+fi
+
+if [[ -z "$device" && -f "$manifest_dir/device.xml" ]]; then
+    device=$(sed -nE 's/.*name="MSM8953-Revived\/device_motorola_(sanders|deen)".*/\1/p' \
+        "$manifest_dir/device.xml")
+fi
+if [[ -z "$device" ]]; then
+    usage
+    exit 2
 fi
 
 template="$script_dir/devices/$device.xml.in"
@@ -88,3 +111,9 @@ done < <(find "$active_patches" -type f -name '*.patch' -print0 | sort -z)
 echo "Manifest ativo: $device ($manifest_dir/device.xml)"
 echo "Patches ativos: $active_patches"
 echo "Patches ativos aplicados. Projetos comuns ficam em common.xml."
+
+# Without a sync, a new project list only takes effect on the next one.
+if (( ! sync )) && [[ -n "${MANIFEST_OLD_HEAD:-}" ]] &&
+    ! git -C "$script_dir" diff --quiet "$MANIFEST_OLD_HEAD" HEAD -- common.xml devices; then
+    echo "A lista de projetos mudou: rode .repo/local_manifests/script.sh para sincronizar."
+fi

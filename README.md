@@ -22,7 +22,11 @@ This repository contains common local manifests and device selections for buildi
    ```
    Use `--no-sync` after the device name to only apply the patches. To target another local manifests directory, pass it as the last argument.
 
-4. Later, a plain `repo sync` reapplies the patches through a `post-sync` hook. `repo` asks you to approve the hook the first time; answer yes. Without a terminal, run `repo sync --verify` once. This needs a `repo` version with `post-sync` support.
+4. To update afterwards, run the script alone. It pulls this repository, keeps the device chosen before, runs `repo sync` and applies the patches:
+   ```bash
+   .repo/local_manifests/script.sh
+   ```
+   A plain `repo sync` also works: its `post-sync` hook updates this repository and reapplies the patches. `repo` asks you to approve the hook the first time; answer yes. Without a terminal, run `repo sync --verify` once. This needs a `repo` version with `post-sync` support.
 
 5. Sanders gets the build and recovery patches plus NFC; Deen gets only NFC. The NFC patches are
    `packages/modules/Nfc/0001-nfcnci-make-tag-presence-delay-configurable.patch`
