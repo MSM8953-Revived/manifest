@@ -1,0 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: fwlta <monkeyfwlta@protonmail.com>
+Date: Wed, 30 Dec 2026 01:41:27 -0300
+Subject: [PATCH] post_proc: Use the audio effect command names from 5.4
+
+---
+ post_proc/effect_api.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/post_proc/effect_api.c b/post_proc/effect_api.c
+index 93f2329..f17dcec 100644
+--- a/post_proc/effect_api.c
++++ b/post_proc/effect_api.c
+@@ -182,7 +182,7 @@ static inline long get_config_set_param()
+ #ifdef AUDIO_GKI_ENABLED
+     config_param = AUDIO_EFFECTS_CONFIG_SET;
+ #else
+-    config_param = CONFIG_SET;
++    config_param = AUDIO_EFFECT_CONFIG_SET;
+ #endif
+ 
+     return config_param;
