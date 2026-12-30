@@ -4,7 +4,6 @@
     <project name="MSM8953-Revived/kernel_motorola_msm89xx" path="kernel/motorola/msm89xx" revision="dts-common" remote="github" sync-s="true" />
     <project name="MSM8953-Revived/vendor_motorola_msm8953-common" path="vendor/motorola/msm8953-common" revision="17.0" remote="github" />
     <project name="Sanders-Revived/android_hardware_motorola" path="hardware/motorola" revision="lineage-24.0" remote="github" />
-    <project path="system/tools/dtbtool" name="LineageOS/android_system_tools_dtbtool" revision="lineage-18.1" />
 
     <!-- MiThorium HALs (msm8953, LA.UM.9.6.4 QSSI) -->
     <project path="hardware/mithorium/common" name="Mi-Thorium/android_hardware_mithorium_common" groups="device" remote="github" revision="lineage">
