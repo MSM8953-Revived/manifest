@@ -11,7 +11,7 @@ This repository contains common local manifests and device selections for buildi
 
 2. Clone this manifest repository into `.repo/local_manifests`:
    ```bash
-   git clone https://github.com/MSM8953-Revived/manifest.git -b 5.4.302-WIP .repo/local_manifests
+   git clone https://github.com/MSM8953-Revived/manifest.git -b 17-5.4 .repo/local_manifests
    ```
 
 3. Select your device from the ROM source root. The script writes `.repo/local_manifests/device.xml`, runs `repo sync` and applies the matching patches:
