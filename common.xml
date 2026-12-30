@@ -1,25 +1,20 @@
 <manifest>
     <!-- Shared MSM8953 platform projects -->
-    <project name="MSM8953-Revived/device_motorola_msm8953-common" path="device/motorola/msm8953-common" revision="17.0" remote="github" />
-    <project name="MSM8953-Revived/kernel_motorola_msm89xx" path="kernel/motorola/msm89xx" revision="mi8953/cip137" remote="github" />
+    <project name="MSM8953-Revived/device_motorola_msm8953-common" path="device/motorola/msm8953-common" revision="5.4.302-WIP" remote="github" />
+    <project name="MSM8953-Revived/kernel_motorola_msm89xx" path="kernel/motorola/msm8953" revision="5.4.302-WIP" remote="github" clone-depth="1" />
     <project name="MSM8953-Revived/vendor_motorola_msm8953-common" path="vendor/motorola/msm8953-common" revision="17.0" remote="github" />
     <project name="Sanders-Revived/android_hardware_motorola" path="hardware/motorola" revision="lineage-24.0" remote="github" />
     <project path="system/tools/dtbtool" name="LineageOS/android_system_tools_dtbtool" revision="lineage-18.1" />
 
-    <!-- MiThorium HALs (msm8953, LA.UM.9.6.4 QSSI) -->
-    <project path="hardware/mithorium/common" name="Mi-Thorium/android_hardware_mithorium_common" groups="device" remote="github" revision="lineage">
-        <linkfile src="_Android.mk" dest="hardware/mithorium/Android.mk" />
-        <linkfile src="mithorium_qcom_hals.mk" dest="hardware/mithorium/mithorium_qcom_hals.mk" />
-        <linkfile src="guard-generic.bp" dest="hardware/mithorium/audio/LA.UM.9.6.4.r2-04300-89xx.QSSI13r2.0/Android.bp" />
-        <linkfile src="guard-qcom-qssi-display-lineage-19.1.bp" dest="hardware/mithorium/display/LA.UM.9.6.4.r2-04300-89xx.QSSI13r2.0/Android.bp" />
-        <linkfile src="guard-qcom-qssi-display.mk" dest="hardware/mithorium/display/LA.UM.9.6.4.r2-04300-89xx.QSSI13r2.0/Android.mk" />
-    </project>
-    <project path="hardware/mithorium/display/LA.UM.9.6.4.r2-04300-89xx.QSSI13r2.0/display" name="LineageOS/android_vendor_qcom_opensource_display-commonsys-intf" groups="qcom,pdk-qcom" remote="github" revision="lineage-24.0" />
-    <project path="hardware/mithorium/audio/LA.UM.9.6.4.r2-04300-89xx.QSSI13r2.0/hal" name="mido-nxt/android_hardware_qcom_audio_mithorium" groups="device" remote="github" revision="mithorium/LA.UM.9.6.4.r2-04300-89xx.QSSI13r2.0" />
-    <project path="hardware/mithorium/media/LA.UM.9.6.4.r2-04300-89xx.QSSI13r2.0/hal" name="Mi-Thorium/android_hardware_qcom_media_mithorium" groups="device" remote="github" revision="mithorium/LA.UM.9.6.4.r2-04300-89xx.QSSI13r2.0" />
-    <project path="hardware/mithorium/display/LA.UM.9.6.4.r2-04300-89xx.QSSI13r2.0/hal" name="Mi-Thorium/android_hardware_qcom_display_mithorium" groups="device" remote="github" revision="mithorium/LA.UM.9.6.4.r2-04300-89xx.QSSI13r2.0" />
+    <!-- HALs (msm8953, k5.4) -->
+    <remove-project path="hardware/qcom-caf/msm8953/audio" />
+    <remove-project path="hardware/qcom-caf/msm8953/display" />
+    <remove-project path="hardware/qcom-caf/msm8953/media" />
+    <project name="mido-nxt/hardware_qcom_msm8953_hal-k5.4" path="hardware/qcom-caf/msm8953/audio" revision="lineage-23.2-caf-msm8953_audio" remote="github" />
+    <project name="mido-nxt/hardware_qcom_msm8953_hal-k5.4" path="hardware/qcom-caf/msm8953/display" revision="lineage-23.2-caf-msm8953_display" remote="github" />
+    <project name="mido-nxt/hardware_qcom_msm8953_hal-k5.4" path="hardware/qcom-caf/msm8953/media" revision="lineage-23.2-caf-msm8953_media" remote="github" />
 
     <!-- post-sync hook that reapplies the device patches -->
-    <project name="MSM8953-Revived/manifest" path="vendor/msm8953-manifest" revision="17.0" remote="github" />
+    <project name="MSM8953-Revived/manifest" path="vendor/msm8953-manifest" revision="5.4.302-WIP" remote="github" />
     <repo-hooks in-project="MSM8953-Revived/manifest" enabled-list="post-sync" />
 </manifest>

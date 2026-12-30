@@ -11,14 +11,12 @@ This repository contains common local manifests and device selections for buildi
 
 2. Clone this manifest repository into `.repo/local_manifests`:
    ```bash
-   git clone https://github.com/MSM8953-Revived/manifest.git -b 17.0 .repo/local_manifests
+   git clone https://github.com/MSM8953-Revived/manifest.git -b 5.4.302-WIP .repo/local_manifests
    ```
 
 3. Select your device from the ROM source root. The script writes `.repo/local_manifests/device.xml`, runs `repo sync` and applies the matching patches:
    ```bash
    .repo/local_manifests/script.sh sanders
-   # or
-   .repo/local_manifests/script.sh deen
    ```
    Use `--no-sync` after the device name to only apply the patches. To target another local manifests directory, pass it as the last argument.
 
@@ -36,5 +34,4 @@ This repository contains common local manifests and device selections for buildi
    breakfast sanders user
    m bacon
    ```
-   For Deen, use `breakfast deen user`.
 
