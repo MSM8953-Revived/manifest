@@ -2,14 +2,14 @@
 set -euo pipefail
 
 usage() {
-    echo "Uso: $0 [sanders|deen] [--no-sync] [caminho/.repo/local_manifests]" >&2
+    echo "Uso: $0 [sanders|deen|potter] [--no-sync] [caminho/.repo/local_manifests]" >&2
     echo "Sem o aparelho, usa o escolhido da última vez." >&2
 }
 
 args=("$@")
 device=""
 case "${1:-}" in
-    sanders|deen) device=$1; shift ;;
+    sanders|deen|potter) device=$1; shift ;;
     -h|--help) usage; exit 0 ;;
 esac
 
@@ -41,7 +41,7 @@ if [[ -z "${MANIFEST_OLD_HEAD:-}" && -e "$script_dir/.git" ]]; then
 fi
 
 if [[ -z "$device" && -f "$manifest_dir/device.xml" ]]; then
-    device=$(sed -nE 's/.*name="MSM8953-Revived\/device_motorola_(sanders|deen)".*/\1/p' \
+    device=$(sed -nE 's/.*path="device\/motorola\/(sanders|deen|potter)".*/\1/p' \
         "$manifest_dir/device.xml")
 fi
 if [[ -z "$device" ]]; then

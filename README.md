@@ -1,6 +1,6 @@
 # MSM8953-Revived Local Manifests
 
-This repository contains common local manifests and device selections for building LineageOS-based ROMs for Motorola sanders and deen.
+This repository contains common local manifests and device selections for building LineageOS-based ROMs for Motorola sanders, deen and potter.
 
 ## How to use
 
@@ -18,6 +18,8 @@ This repository contains common local manifests and device selections for buildi
    ```bash
    .repo/local_manifests/script.sh sanders
    # or
+   .repo/local_manifests/script.sh potter
+   # or
    .repo/local_manifests/script.sh deen
    ```
    Use `--no-sync` after the device name to only apply the patches. To target another local manifests directory, pass it as the last argument.
@@ -28,7 +30,7 @@ This repository contains common local manifests and device selections for buildi
    ```
    A plain `repo sync` also works: its `post-sync` hook updates this repository and reapplies the patches. `repo` asks you to approve the hook the first time; answer yes. Without a terminal, run `repo sync --verify` once. This needs a `repo` version with `post-sync` support.
 
-5. Sanders gets the build and recovery patches plus NFC; Deen gets only NFC. The NFC patches are
+5. Sanders and Potter use the build, recovery and NFC patches. Deen uses the kernel header and NFC patches. The NFC patches are
    `packages/modules/Nfc/0001-nfcnci-make-tag-presence-delay-configurable.patch`
    and
    `packages/apps/Settings/0002-settings-add-nfc-tag-presence-delay-control.patch`.
@@ -40,5 +42,5 @@ This repository contains common local manifests and device selections for buildi
    breakfast sanders user
    m bacon
    ```
-   For Deen, use `breakfast deen user`.
+   For Deen or Potter, use `breakfast deen user` or `breakfast potter user`.
 

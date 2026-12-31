@@ -1,0 +1,8 @@
+<manifest>
+    <remove-project name="MSM8953-Revived/kernel_motorola_msm89xx" />
+    <project name="SHANDZIN/kernel_motorola_msm8953" path="kernel/motorola/msm89xx" revision="4.19.325-motorola-common" remote="github" />
+
+    <!-- Trees -->
+    <project name="MSM8953-Revived/device_motorola_potter" path="device/motorola/potter" revision="17.0" remote="github" />
+    <project name="MSM8953-Revived/vendor_motorola_potter" path="vendor/motorola/potter" revision="17.0" remote="github" />
+</manifest>
