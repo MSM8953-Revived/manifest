@@ -1,37 +1,9 @@
-# MSM8953-Revived Local Manifests
-
-This repository contains common local manifests and device selections for building LineageOS-based ROMs for Motorola sanders and deen.
-
-## How to use
-
-1. Initialize your ROM source tree (e.g. LineageOS 24.0).
-   ```bash
-   repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs --depth=1
-   ```
-
-2. Clone this manifest repository into `.repo/local_manifests`:
-   ```bash
-   git clone https://github.com/MSM8953-Revived/manifest.git -b 17-5.4 .repo/local_manifests
-   ```
-
-3. Select your device from the ROM source root. The script writes `.repo/local_manifests/device.xml`, runs `repo sync` and applies the matching patches:
-   ```bash
-   .repo/local_manifests/script.sh sanders
-   ```
-   Use `--no-sync` after the device name to only apply the patches. To target another local manifests directory, pass it as the last argument.
-
-4. Later, a plain `repo sync` reapplies the patches through a `post-sync` hook. `repo` asks you to approve the hook the first time; answer yes. Without a terminal, run `repo sync --verify` once. This needs a `repo` version with `post-sync` support.
-
-5. Sanders gets the build and recovery patches plus NFC; Deen gets only NFC. The NFC patches are
-   `packages/modules/Nfc/0001-nfcnci-make-tag-presence-delay-configurable.patch`
-   and
-   `packages/apps/Settings/0002-settings-add-nfc-tag-presence-delay-control.patch`.
-   The delay defaults to 1000 ms and is exposed under NFC and payments settings.
-
-6. Set up the build environment and start building!
-   ```bash
-   source build/envsetup.sh
-   breakfast sanders user
-   m bacon
-   ```
-
+```bash
+mkdir ~/s54 && cd ~/s54
+repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs --depth=1
+git clone https://github.com/MSM8953-Revived/manifest.git -b 17-5.4 .repo/local_manifests
+.repo/local_manifests/script.sh sanders
+source build/envsetup.sh
+breakfast sanders user
+m bacon
+```
