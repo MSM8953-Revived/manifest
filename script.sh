@@ -2,14 +2,14 @@
 set -euo pipefail
 
 usage() {
-    echo "Uso: $0 [sanders|deen|potter|ali] [--no-sync] [caminho/.repo/local_manifests]" >&2
+    echo "Uso: $0 [sanders|deen|channel|potter|ali] [--no-sync] [caminho/.repo/local_manifests]" >&2
     echo "Sem o aparelho, usa o escolhido da última vez." >&2
 }
 
 args=("$@")
 device=""
 case "${1:-}" in
-    sanders|deen|potter|ali) device=$1; shift ;;
+    sanders|deen|channel|potter|ali) device=$1; shift ;;
     -h|--help) usage; exit 0 ;;
 esac
 
@@ -41,7 +41,7 @@ if [[ -z "${MANIFEST_OLD_HEAD:-}" && -e "$script_dir/.git" ]]; then
 fi
 
 if [[ -z "$device" && -f "$manifest_dir/device.xml" ]]; then
-    device=$(sed -nE 's/.*path="device\/motorola\/(sanders|deen|potter|ali)".*/\1/p' \
+    device=$(sed -nE 's/.*path="device\/motorola\/(sanders|deen|channel|potter|ali)".*/\1/p' \
         "$manifest_dir/device.xml")
 fi
 if [[ -z "$device" ]]; then
@@ -73,7 +73,7 @@ while IFS= read -r -d '' patch_file; do
     relative_path=${patch_file#"$script_dir"/}
     case "$device:$relative_path" in
         *:packages/apps/Settings/*nfc*|*:packages/modules/Nfc/*nfc*|*:build/make/*old-style-kernel-header*) ;;
-        ali:*|deen:*) continue ;;
+        ali:*|deen:*|channel:*) continue ;;
     esac
     mkdir -p "$active_patches/$(dirname -- "$relative_path")"
     cp -- "$script_dir/$relative_path" "$active_patches/$relative_path"
