@@ -2,14 +2,14 @@
 set -euo pipefail
 
 usage() {
-    echo "Uso: $0 [sanders|deen|potter] [--no-sync] [caminho/.repo/local_manifests]" >&2
+    echo "Uso: $0 [sanders|deen|potter|ali] [--no-sync] [caminho/.repo/local_manifests]" >&2
     echo "Sem o aparelho, usa o escolhido da última vez." >&2
 }
 
 args=("$@")
 device=""
 case "${1:-}" in
-    sanders|deen|potter) device=$1; shift ;;
+    sanders|deen|potter|ali) device=$1; shift ;;
     -h|--help) usage; exit 0 ;;
 esac
 
@@ -41,7 +41,7 @@ if [[ -z "${MANIFEST_OLD_HEAD:-}" && -e "$script_dir/.git" ]]; then
 fi
 
 if [[ -z "$device" && -f "$manifest_dir/device.xml" ]]; then
-    device=$(sed -nE 's/.*path="device\/motorola\/(sanders|deen|potter)".*/\1/p' \
+    device=$(sed -nE 's/.*path="device\/motorola\/(sanders|deen|potter|ali)".*/\1/p' \
         "$manifest_dir/device.xml")
 fi
 if [[ -z "$device" ]]; then
@@ -65,18 +65,16 @@ if (( sync )); then
     repo sync -c -j"$(nproc)" --force-sync --no-clone-bundle --no-tags
 fi
 
-# Keep source patches untouched and materialize only the patches for the
-# selected device. Deen shares the NFC changes but not the Sanders-specific
-# build and recovery patches. Both need the kernel header one for the
-# MiThorium HALs.
+# Materialize only the patches for the selected device.
 active_patches="$manifest_dir/enabled-patches"
 rm -rf -- "$active_patches"
 mkdir -p "$active_patches"
 while IFS= read -r -d '' patch_file; do
     relative_path=${patch_file#"$script_dir"/}
-    if [[ "$device" == "deen" && "$relative_path" != packages/apps/Settings/*nfc* && "$relative_path" != packages/modules/Nfc/*nfc* && "$relative_path" != build/make/*old-style-kernel-header* ]]; then
-        continue
-    fi
+    case "$device:$relative_path" in
+        *:packages/apps/Settings/*nfc*|*:packages/modules/Nfc/*nfc*|*:build/make/*old-style-kernel-header*) ;;
+        ali:*|deen:*) continue ;;
+    esac
     mkdir -p "$active_patches/$(dirname -- "$relative_path")"
     cp -- "$script_dir/$relative_path" "$active_patches/$relative_path"
 done < <(find "$script_dir" -type f -name '*.patch' -not -path "$active_patches/*" -print0)

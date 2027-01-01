@@ -9,7 +9,7 @@ import subprocess
 def main(repo_topdir=None, **kwargs):
     manifests = os.path.join(repo_topdir, ".repo", "local_manifests")
     selected = os.path.join(manifests, "device.xml")
-    for device in ("sanders", "deen", "potter"):
+    for device in ("sanders", "deen", "potter", "ali"):
         template = os.path.join(manifests, "devices", device + ".xml.in")
         if os.path.isfile(selected) and filecmp.cmp(selected, template, shallow=False):
             script = os.path.join(manifests, "script.sh")
@@ -17,4 +17,4 @@ def main(repo_topdir=None, **kwargs):
                            cwd=repo_topdir, check=True)
             return
     print("Nenhum dispositivo selecionado: rode "
-          ".repo/local_manifests/script.sh {sanders|deen|potter}")
+          ".repo/local_manifests/script.sh {sanders|deen|potter|ali}")
