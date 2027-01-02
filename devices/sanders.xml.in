@@ -2,8 +2,5 @@
     <!-- Trees -->
     <project name="Moto89XX-Revived/device_motorola_sanders" path="device/motorola/sanders" revision="17.0" remote="github" />
     <project name="Moto89XX-Revived/vendor_motorola_sanders" path="vendor/motorola/sanders" revision="17.0" remote="github" />
-    <!-- lineage-24.0 dropped dtbTool, still needed for dt.img -->
-    <remove-project name="LineageOS/android_system_tools_dtbtool" optional="true" />
-    <project path="system/tools/dtbtool" name="LineageOS/android_system_tools_dtbtool" revision="lineage-18.1" remote="github" />
 </manifest>
 

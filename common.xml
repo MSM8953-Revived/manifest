@@ -18,6 +18,10 @@
     <project path="hardware/mithorium/media/LA.UM.9.6.4.r2-04300-89xx.QSSI13r2.0/hal" name="Mi-Thorium/android_hardware_qcom_media_mithorium" groups="device" remote="github" revision="mithorium/LA.UM.9.6.4.r2-04300-89xx.QSSI13r2.0" />
     <project path="hardware/mithorium/display/LA.UM.9.6.4.r2-04300-89xx.QSSI13r2.0/hal" name="Mi-Thorium/android_hardware_qcom_display_mithorium" groups="device" remote="github" revision="mithorium/LA.UM.9.6.4.r2-04300-89xx.QSSI13r2.0" />
 
+    <!-- lineage-24.0 dropped dtbTool, still needed for dt.img -->
+    <remove-project name="LineageOS/android_system_tools_dtbtool" optional="true" />
+    <project path="system/tools/dtbtool" name="LineageOS/android_system_tools_dtbtool" revision="lineage-18.1" remote="github" />
+
     <!-- post-sync hook that reapplies the device patches -->
     <project name="Moto89XX-Revived/manifest" path="vendor/msm8953-manifest" revision="17.0" remote="github" />
     <repo-hooks in-project="Moto89XX-Revived/manifest" enabled-list="post-sync" />
