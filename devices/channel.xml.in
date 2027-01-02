@@ -1,6 +1,5 @@
 <manifest>
-    <extend-project name="MSM8953-Revived/kernel_motorola_msm89xx" revision="4.19/channel-WIP" />
-
+    <extend-project name="Moto89XX-Revived/kernel_motorola_msm89xx" revision="4.19/channel-WIP" />
     <project name="Moto89XX-Revived/device_motorola_channel" path="device/motorola/channel" revision="17.0" remote="github" />
     <project name="Moto89XX-Revived/vendor_motorola_channel" path="vendor/motorola/channel" revision="17.0" remote="github" />
 </manifest>

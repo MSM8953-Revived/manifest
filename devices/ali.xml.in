@@ -1,7 +1,4 @@
 <manifest>
-    <remove-project name="MSM8953-Revived/kernel_motorola_msm89xx" />
-    <project name="SHANDZIN/kernel_motorola_msm8953" path="kernel/motorola/msm89xx" revision="4.19.325-motorola-common" remote="github" />
-
-    <project name="MSM8953-Revived/device_motorola_ali" path="device/motorola/ali" revision="17.0" remote="github" />
-    <project name="MSM8953-Revived/vendor_motorola_ali" path="vendor/motorola/ali" revision="17.0" remote="github" />
+    <project name="Moto89XX-Revived/device_motorola_ali" path="device/motorola/ali" revision="17.0" remote="github" />
+    <project name="Moto89XX-Revived/vendor_motorola_ali" path="vendor/motorola/ali" revision="17.0" remote="github" />
 </manifest>

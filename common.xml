@@ -1,8 +1,8 @@
 <manifest>
     <!-- Shared MSM8953 platform projects -->
-    <project name="MSM8953-Revived/device_motorola_msm8953-common" path="device/motorola/msm8953-common" revision="17.0" remote="github" />
-    <project name="MSM8953-Revived/kernel_motorola_msm89xx" path="kernel/motorola/msm89xx" revision="dts-common" remote="github" sync-s="true" />
-    <project name="MSM8953-Revived/vendor_motorola_msm8953-common" path="vendor/motorola/msm8953-common" revision="17.0" remote="github" />
+    <project name="Moto89XX-Revived/device_motorola_msm8953-common" path="device/motorola/msm8953-common" revision="17.0" remote="github" />
+    <project name="Moto89XX-Revived/kernel_motorola_msm89xx" path="kernel/motorola/msm89xx" revision="dts-common" remote="github" sync-s="true" />
+    <project name="Moto89XX-Revived/vendor_motorola_msm8953-common" path="vendor/motorola/msm8953-common" revision="17.0" remote="github" />
     <project name="Sanders-Revived/android_hardware_motorola" path="hardware/motorola" revision="lineage-24.0" remote="github" />
 
     <!-- MiThorium HALs (msm8953, LA.UM.9.6.4 QSSI) -->
@@ -19,6 +19,6 @@
     <project path="hardware/mithorium/display/LA.UM.9.6.4.r2-04300-89xx.QSSI13r2.0/hal" name="Mi-Thorium/android_hardware_qcom_display_mithorium" groups="device" remote="github" revision="mithorium/LA.UM.9.6.4.r2-04300-89xx.QSSI13r2.0" />
 
     <!-- post-sync hook that reapplies the device patches -->
-    <project name="MSM8953-Revived/manifest" path="vendor/msm8953-manifest" revision="17.0" remote="github" />
-    <repo-hooks in-project="MSM8953-Revived/manifest" enabled-list="post-sync" />
+    <project name="Moto89XX-Revived/manifest" path="vendor/msm8953-manifest" revision="17.0" remote="github" />
+    <repo-hooks in-project="Moto89XX-Revived/manifest" enabled-list="post-sync" />
 </manifest>

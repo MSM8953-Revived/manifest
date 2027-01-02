@@ -1,4 +1,4 @@
-# MSM8953-Revived Local Manifests
+# Moto89XX-Revived Local Manifests
 
 This repository contains common local manifests and device selections for building LineageOS-based ROMs for Motorola sanders, deen, potter and ali.
 
@@ -11,7 +11,7 @@ This repository contains common local manifests and device selections for buildi
 
 2. Clone this manifest repository into `.repo/local_manifests`:
    ```bash
-   git clone https://github.com/MSM8953-Revived/manifest.git -b 17.0 .repo/local_manifests
+   git clone https://github.com/Moto89XX-Revived/manifest.git -b 17.0 .repo/local_manifests
    ```
 
 3. Select your device from the ROM source root. The script writes `.repo/local_manifests/device.xml`, runs `repo sync` and applies the matching patches:
